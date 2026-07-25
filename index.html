@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hamody ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body { background-color: #fce4ec; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .mobile-card {
+            width: 100%; max-width: 380px; height: 100vh; max-height: 750px;
+            background: #fff5f6; border-radius: 20px; position: relative;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: inherit; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* التحكم في إظهار وإخفاء الصفحات */
+        .page { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; }
+        .page.active { display: flex; }
+
+        /* --- Page 1 Styles --- */
+        .main-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #2b2b2b; font-weight: 400; line-height: 1.2; z-index: 2; }
+        .cursive { font-family: 'Great Vibes', cursive; color: #d93856; font-size: 2.8rem; margin-top: 5px; z-index: 2; }
+        .tap-icon { margin-top: 60px; font-size: 24px; color: #d93856; animation: pulse 1.5s infinite; z-index: 2; }
+        .tap-text { font-size: 0.85rem; color: #666; margin-top: 5px; z-index: 2; }
+
+        /* --- Page 2 Styles --- */
+        .sub-text { font-size: 0.95rem; color: #555; max-width: 280px; line-height: 1.6; margin: 20px 0; z-index: 2; }
+
+        /* --- Page 3 Styles --- */
+        .profile-frame {
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 4px solid #fff; box-shadow: 0 8px 20px rgba(217, 56, 86, 0.2);
+            overflow: hidden; margin: 20px 0; z-index: 2;
+        }
+        .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Page 4 Styles --- */
+        .polaroid-stack { position: relative; width: 190px; height: 200px; margin: 15px 0 5px 0; z-index: 2; }
+        .polaroid { background: white; padding: 8px 8px 22px 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); position: absolute; border-radius: 4px; width: 140px; }
+        .polaroid img { width: 100%; height: 120px; object-fit: cover; }
+        .polaroid.top { transform: rotate(-6deg); z-index: 3; top: 0; left: 5px; }
+        .polaroid.bottom { transform: rotate(8deg); z-index: 2; top: 40px; left: 30px; }
+        .message { font-size: 0.78rem; line-height: 1.4; color: #444; max-width: 290px; z-index: 2; }
+        .signature { font-family: 'Great Vibes', cursive; color: #d93856; font-size: 2rem; text-align: left; width: 100%; padding-left: 10px; z-index: 2; }
+
+        /* --- Page 5 Styles --- */
+        .album-art { width: 160px; height: 160px; border-radius: 50%; border: 1px solid #ffccd5; background: #fff0f3; display: flex; align-items: center; justify-content: center; margin: 20px 0; z-index: 2; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2); }
+        .album-art .heart-icon { font-size: 50px; color: #d93856; animation: pulse 1.5s infinite ease-in-out; }
+        .song-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: #2b2b2b; z-index: 2; }
+        .progress-container { width: 82%; margin-top: 15px; z-index: 2; }
+        .progress-bar { width: 100%; height: 5px; background: #ffe0e6; border-radius: 3px; overflow: hidden; }
+        .progress { width: 0%; height: 100%; background: #d93856; transition: width 0.2s linear; }
+        .time-info { display: flex; justify-content: space-between; font-size: 0.72rem; color: #888; margin-top: 6px; }
+        .controls { display: flex; align-items: center; justify-content: center; gap: 25px; margin-top: 15px; z-index: 2; }
+        .play-btn { width: 48px; height: 48px; border-radius: 50%; background: #d93856; color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(217, 56, 86, 0.35); padding-left: 3px; }
+
+        /* Shared Animations & Floating Hearts */
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        .floating-heart { position: absolute; color: #d93856; pointer-events: none; z-index: 1; animation: floatAuto 3s infinite ease-in-out alternate; }
+        @keyframes floatAuto { 0% { transform: translateY(0px) rotate(0deg) scale(1); } 50% { transform: translateY(-12px) rotate(10deg) scale(1.2); } 100% { transform: translateY(8px) rotate(-10deg) scale(0.9); } }
+        .divider { color: #d93856; font-size: 10px; margin: 5px 0; z-index: 2; opacity: 0.8; }
+        .highlight { color: #d93856; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" src="song.mp3"></audio>
+
+    <div class="mobile-card" id="card">
+        
+        <!-- الصفحة 1 -->
+        <div class="page active" id="page1">
+            <h1 class="main-title">happy<br>birthday</h1>
+            <div class="cursive">Hamody ❤️</div>
+            <div class="tap-icon">♥</div>
+            <div class="tap-text">Tap anywhere<br>to start<br>↓</div>
+        </div>
+
+        <!-- الصفحة 2 -->
+        <div class="page" id="page2">
+            <div class="divider">♥ ──── ♥</div>
+            <h1 class="main-title" style="font-size: 1.8rem;">Happy Birthday</h1>
+            <div class="cursive">Hamody ❤️</div>
+            <p class="sub-text">Today is all about celebrating YOU.<br>The most amazing person in my life.</p>
+            <div class="tap-icon">♥</div>
+            <div class="tap-text">Tap anywhere<br>to continue<br>↓</div>
+        </div>
+
+        <!-- الصفحة 3 -->
+        <div class="page" id="page3">
+            <div class="divider">♥ ──── ♥</div>
+            <h1 class="main-title" style="font-size: 1.8rem;">Happy Birthday</h1>
+            <div class="cursive">Hamody ❤️</div>
+            
+            <div class="profile-frame">
+                <img src="hamody.jpg" alt="Hamody">
+            </div>
+
+            <p class="sub-text" style="margin: 5px 0;">To the one who brings so much love<br>and light into my world.</p>
+            <div class="tap-icon" style="margin-top: 20px;">♥</div>
+            <div class="tap-text">Tap to read my message<br>↓</div>
+        </div>
+
+        <!-- الصفحة 4 -->
+        <div class="page" id="page4">
+            <div class="divider">♥ ──── ♥</div>
+            <h2 class="main-title" style="font-size: 1.4rem;">Happy Birthday</h2>
+            <div class="cursive" style="font-size: 2.2rem;">Hamody ❤️</div>
+
+            <p class="message">
+                May your <span class="highlight">21st</span> year be the beginning of your best life.<br>
+                You deserve all the joy and success in the world.<br>
+                I'll always be here for you, today and always.
+            </p>
+
+            <div class="polaroid-stack">
+                <div class="polaroid top"><img src="hamody.jpg" alt="Memory 1"></div>
+                <div class="polaroid bottom"><img src="hamody.jpg" alt="Memory 2"></div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: #333; z-index: 2;">I love you ❤️</p>
+            <div class="signature">From Marioma ❤️</div>
+        </div>
+
+        <!-- الصفحة 5 -->
+        <div class="page" id="page5">
+            <p style="font-size: 0.85rem; color: #555; z-index: 2;">A song for you</p>
+            <div class="divider">♥</div>
+
+            <div class="album-art"><div class="heart-icon">❤️</div></div>
+
+            <div class="song-title">Kol Sana W Enta Tayeb<br>Ya Habibi ❤️</div>
+
+            <div class="progress-container">
+                <div class="progress-bar"><div class="progress" id="progress"></div></div>
+                <div class="time-info"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+            </div>
+
+            <div class="controls">
+                <span style="color:#d93856;">⏮</span>
+                <div class="play-btn" id="playBtn">▶</div>
+                <span style="color:#d93856;">⏭</span>
+            </div>
+
+            <p style="font-size: 0.8rem; color: #555; z-index: 2; margin-top: 15px;">Let's stay together forever</p>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 5;
+
+        // القلوب المتحركة
+        const card = document.getElementById('card');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 90 + 5 + '%';
+            heart.style.top = Math.random() * 90 + 5 + '%';
+            heart.style.fontSize = (Math.random() * 8 + 10) + 'px';
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heart.style.animationDelay = (Math.random() * 2) + 's';
+            card.appendChild(heart);
+        }
+
+        // التنقل بين الصفحات بالضغط
+        card.addEventListener('click', (e) => {
+            // منع التنقل لو الدوسة كانت على زرار تشغيل الأغنية في الصفحة الأخيرة
+            if (e.target.id === 'playBtn' || e.target.closest('#playBtn')) return;
+
+            if (currentPage < totalPages) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+            }
+        });
+
+        // تشغيل الأغنية والوقت
+        const audio = document.getElementById('myAudio');
+        const playBtn = document.getElementById('playBtn');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '❚❚';
+                playBtn.style.paddingLeft = '0';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '▶';
+                playBtn.style.paddingLeft = '3px';
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const progressPercent = (audio.currentTime / audio.duration) * 100;
+                progress.style.width = `${progressPercent}%`;
+
+                let currentMin = Math.floor(audio.currentTime / 60);
+                let currentSec = Math.floor(audio.currentTime % 60);
+                if (currentSec < 10) currentSec = `0${currentSec}`;
+                currentTimeEl.innerText = `${currentMin}:${currentSec}`;
+
+                let durationMin = Math.floor(audio.duration / 60);
+                let durationSec = Math.floor(audio.duration % 60);
+                if (durationSec < 10) durationSec = `0${durationSec}`;
+                durationEl.innerText = `${durationMin}:${durationSec}`;
+            }
+        });
+    </script>
+</body>
+</html>
